@@ -1,72 +1,49 @@
-// =====================
-// Tic Tac Toe Game Logic
-// =====================
-
-// Select cells and reset button
 const cells = document.querySelectorAll('.cell');
-const resetBtn = document.getElementById('reset');
+const resetButton = document.getElementById('reset-button');
 
-let currentPlayer = 'X'; // X always starts
-let boardState = Array(9).fill(''); // Track board
+let currentPlayer = 'X';
 
-// Winning combinations
-const winningCombos = [
-    [0,1,2], [3,4,5], [6,7,8], // rows
-    [0,3,6], [1,4,7], [2,5,8], // columns
-    [0,4,8], [2,4,6]           // diagonals
-];
+// Add click event to each cell
+cells.forEach(cell => cell.addEventListener('click', handleCellClick, { once: true }));
 
-// Add event listeners
-cells.forEach(cell => cell.addEventListener('click', handleClick, { once: true }));
-resetBtn.addEventListener('click', resetGame);
+function handleCellClick(e) {
+    const cell = e.target;
+    cell.textContent = currentPlayer;
 
-// Handle cell click
-function handleClick(e) {
-    const index = e.target.dataset.index;
-    boardState[index] = currentPlayer;
-    e.target.textContent = currentPlayer;
-
-    if (checkWinner(currentPlayer)) {
-        setTimeout(() => alert(`${currentPlayer} wins!`), 10);
-        highlightWinner(currentPlayer);
+    if (checkWin(currentPlayer)) {
+        alert(`${currentPlayer} wins!`);
         return;
     }
 
     if (isDraw()) {
-        setTimeout(() => alert(`It's a draw!`), 10);
+        alert("It's a draw!");
         return;
     }
 
     currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
 }
 
-// Check for winner
-function checkWinner(player) {
-    return winningCombos.some(combo => {
-        return combo.every(i => boardState[i] === player);
+// Winning combinations
+const winningCombinations = [
+    [0,1,2],[3,4,5],[6,7,8],
+    [0,3,6],[1,4,7],[2,5,8],
+    [0,4,8],[2,4,6]
+];
+
+function checkWin(player) {
+    return winningCombinations.some(combination => {
+        return combination.every(index => cells[index].textContent === player);
     });
 }
 
-// Highlight winning cells
-function highlightWinner(player) {
-    winningCombos.forEach(combo => {
-        if (combo.every(i => boardState[i] === player)) {
-            combo.forEach(i => cells[i].style.backgroundColor = '#34d399'); // green highlight
-        }
-    });
-}
-
-// Check for draw
 function isDraw() {
-    return boardState.every(cell => cell !== '');
+    return [...cells].every(cell => cell.textContent === 'X' || cell.textContent === 'O');
 }
 
-// Reset game
-function resetGame() {
-    boardState.fill('');
-    cells.forEach(cell => {
-        cell.textContent = '';
-        cell.style.backgroundColor = '#e2e8f0';
-    });
+// Reset logic
+resetButton.addEventListener('click', () => {
+    cells.forEach(cell => cell.textContent = '');
     currentPlayer = 'X';
-}
+    // Re-enable clicking on all cells
+    cells.forEach(cell => cell.addEventListener('click', handleCellClick, { once: true }));
+});
