@@ -29,3 +29,11 @@ h1 {
     font-size: 2rem;
     cursor: pointer;
 }
+
+
+/* Add to style.css */
+.cell:hover {
+    background-color: #e0e0e0;
+    transform: scale(1.05);
+    transition: transform 0.2s, background-color 0.2s;
+}
