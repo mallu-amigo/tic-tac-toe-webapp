@@ -1,28 +1,28 @@
 // Select all cells
 const cells = document.querySelectorAll('.cell');
+const resetBtn = document.getElementById('reset');
 
 // Keep track of player turn (X starts)
 let currentPlayer = 'X';
 
 // Add click event to each cell
 cells.forEach(cell => {
-    cell.addEventListener('click', handleCellClick, { once: true }); // once: true ensures a cell is clicked only once
+    cell.addEventListener('click', handleCellClick, { once: true }); // only once per cell
 });
 
 // Handle cell click
 function handleCellClick(e) {
     const cell = e.target;
-    // Place X or O in the clicked cell
     cell.textContent = currentPlayer;
 
-    // Check if current player won
+    // Check win
     if (checkWin(currentPlayer)) {
         alert(`${currentPlayer} wins!`);
         resetBoard();
         return;
     }
 
-    // Check for draw
+    // Check draw
     if (isDraw()) {
         alert("It's a draw!");
         resetBoard();
@@ -57,3 +57,6 @@ function resetBoard() {
     cells.forEach(cell => cell.textContent = '');
     currentPlayer = 'X';
 }
+
+// Reset button
+resetBtn.addEventListener('click', resetBoard);
