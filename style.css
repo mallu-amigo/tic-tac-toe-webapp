@@ -1,39 +1,80 @@
-/* style.css */
+/* Reset and base styling */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
 body {
     display: flex;
-    flex-direction: column;
+    justify-content: center;
     align-items: center;
-    font-family: Arial, sans-serif;
-    margin-top: 50px;
+    height: 100vh;
+    background-color: #f0f0f0;
+}
+
+.game-container {
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
 }
 
 h1 {
     margin-bottom: 20px;
 }
 
-.game-board {
+/* Board styling */
+.board {
     display: grid;
-    grid-template-columns: repeat(3, 100px);
-    grid-template-rows: repeat(3, 100px);
-    gap: 5px;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 10px;
 }
 
 .cell {
-    width: 100px;
-    height: 100px;
-    background-color: #f0f0f0;
-    border: 2px solid #333;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 100%;
+    padding-top: 100%; /* square cells */
+    position: relative;
+    background-color: #e0e0e0;
+    border-radius: 5px;
+    cursor: pointer;
     font-size: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cell::after {
+    content: attr(data-value);
+    position: absolute;
+}
+
+#reset {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: none;
+    background-color: #4CAF50;
+    color: white;
+    font-size: 1rem;
+    border-radius: 5px;
     cursor: pointer;
 }
 
+#reset:hover {
+    background-color: #45a049;
+}
 
-/* Add to style.css */
-.cell:hover {
-    background-color: #e0e0e0;
-    transform: scale(1.05);
-    transition: transform 0.2s, background-color 0.2s;
+/* Responsive adjustments */
+@media (max-width: 500px) {
+    .game-container {
+        padding: 10px;
+    }
+    .cell {
+        font-size: 1.5rem;
+    }
 }
