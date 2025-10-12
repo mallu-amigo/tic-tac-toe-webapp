@@ -1,72 +1,63 @@
 body {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
-    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: #f0f0f0;
-    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
 }
 
-.board-container {
-    text-align: center;
+h1 {
+    margin-bottom: 20px;
 }
 
 .board {
     display: grid;
     grid-template-columns: repeat(3, 100px);
     grid-template-rows: repeat(3, 100px);
-    gap: 5px;
-    margin: auto;
+    gap: 10px;
+    margin-bottom: 20px;
 }
 
 .cell {
-    width: 100px;
-    height: 100px;
-    background-color: white;
+    background-color: #fff;
     border: 2px solid #333;
-    font-size: 2.5rem;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
     cursor: pointer;
-    transition: background-color 0.2s ease;
+    transition: background-color 0.2s;
 }
 
 .cell:hover {
-    background-color: #ddd;
+    background-color: #e0e0e0;
 }
 
-#reset-button {
-    margin-top: 20px;
-    padding: 10px 25px;
-    font-size: 18px;
-    background-color: #4CAF50;
-    color: white;
+#resetButton {
+    padding: 10px 20px;
+    font-size: 1rem;
     border: none;
     border-radius: 5px;
     cursor: pointer;
-    transition: background-color 0.3s ease;
+    background-color: #333;
+    color: #fff;
+    transition: background-color 0.2s;
 }
 
-#reset-button:hover {
-    background-color: #45a049;
+#resetButton:hover {
+    background-color: #555;
 }
 
-/* Responsive */
 @media (max-width: 500px) {
     .board {
         grid-template-columns: repeat(3, 70px);
         grid-template-rows: repeat(3, 70px);
+        gap: 5px;
     }
 
     .cell {
         font-size: 2rem;
-        width: 70px;
-        height: 70px;
-    }
-
-    #reset-button {
-        font-size: 16px;
-        padding: 8px 20px;
     }
 }
